@@ -10,4 +10,9 @@ public class TraceAuditClient {
     public int recordShipment(String shipmentId) {
         return auditTrail.recordEntry("shipment:" + shipmentId);
     }
+
+    public int recordReturn(String shipmentId) {
+        AuditTrail trail = new AuditTrail();
+        return trail.recordEntry("return:" + shipmentId);
+    }
 }
